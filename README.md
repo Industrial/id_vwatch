@@ -43,3 +43,14 @@ gives no finding and the expected issue body (`*.expected.md`) byte for byte; so
 down, retries, baselines and the tracker run against scripted capabilities.
 `VWATCH_BLESS=1 cargo test` rewrites the expected bodies (then read the diff).
 The VM test is `nix build .#checks.x86_64-linux.vwatch-vm`.
+
+## Install
+
+```nix
+inputs.id_vwatch.url = "github:Industrial/id_vwatch/v0.1.0";
+# then inputs.id_vwatch.packages.${system}.default, or overlays.default (pkgs.id_vwatch)
+```
+
+or `cargo install id_vwatch` (the binary is `vwatch`). Extracted with its history from
+[nixos-dotfiles](https://github.com/Industrial/nixos-dotfiles) `rust/tools/vwatch`, whose
+features still configure and run it.

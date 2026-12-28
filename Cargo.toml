@@ -1,15 +1,19 @@
 [package]
-name = "vwatch"
+name = "id_vwatch"
 version = "0.1.0"
 edition = "2024"
 authors = ["Industrial <tom.wieland@gmail.com>"]
 description = "Watches upstream security baselines (the Anduril NixOS STIG, OpenSSH, tracked upstream releases) and reports each change once (#348)"
 license = "MIT"
+repository = "https://github.com/Industrial/id_vwatch"
+homepage = "https://github.com/Industrial/id_vwatch"
+readme = "README.md"
+keywords = ["security", "stig", "baseline", "voltaic", "cli"]
+categories = ["command-line-utilities"]
+# The crate is the Rust and Voltaic sources; the Nix and devenv files are for
+# the repository, not for crates.io.
+include = ["src/**", "build.rs", "Cargo.toml", "Cargo.lock", "README.md", "LICENSE", "CHANGELOG.md", "tests/**"]
 build = "build.rs"
-
-# Standalone crate: its own Cargo.lock for buildRustPackage, and no shared
-# rust/Cargo.lock with the other rust/tools/* in flight.
-[workspace]
 
 [dependencies]
 # One id_effect version per build (types do not unify): pinned exactly.
